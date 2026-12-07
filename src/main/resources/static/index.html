@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>LoomTrack Studio — Retail &amp; Wholesale Clothing Store</title>
+	<link rel="stylesheet" href="/css/shop.css" />
+</head>
+<body>
+	<!-- Top Announcement Bar -->
+	<div class="announcement-bar">
+		<span>LoomTrack Studio · Retail &amp; Wholesale Clothing · Online Payment (MFS / Bank / Card) &amp; Cash on Delivery</span>
+	</div>
+
+	<!-- Sticky Header -->
+	<header class="shop-header">
+		<div class="container header-inner">
+			<a href="/" class="shop-brand">
+				<div class="brand-mark">LT</div>
+				<div>
+					<div class="brand-title">LoomTrack Studio</div>
+					<div class="brand-tag">Clothing &amp; ERP Platform</div>
+				</div>
+			</a>
+
+			<div class="search-box">
+				<input id="shop-search" type="search" placeholder="Search shirts, dresses, denim, fabrics..." />
+			</div>
+
+			<div class="header-actions">
+				<div class="mode-switch" role="group" aria-label="Pricing mode">
+					<button type="button" class="mode-btn active" data-mode="RETAIL">Retail</button>
+					<button type="button" class="mode-btn" data-mode="WHOLESALE">Wholesale</button>
+				</div>
+				<button type="button" class="btn btn-ghost hidden" id="btn-open-track">Track Order</button>
+				<button type="button" class="btn btn-primary cart-btn hidden" id="btn-open-cart">
+					<span>Bag</span>
+					<span class="cart-badge" id="cart-count">0</span>
+				</button>
+
+				<!-- Guest Auth Actions -->
+				<div id="guest-auth-actions" class="auth-action-group">
+					<button type="button" class="btn btn-outline" id="btn-open-login">Login</button>
+					<button type="button" class="btn btn-soft" id="btn-open-register">Register</button>
+				</div>
+
+				<!-- Signed-In User Actions -->
+				<div id="user-auth-actions" class="auth-action-group hidden">
+					<a href="/erp" id="btn-go-erp" class="btn btn-soft hidden">ERP Dashboard &rarr;</a>
+					<button type="button" class="btn btn-soft hidden" id="btn-my-orders">My Orders</button>
+					<span class="auth-user-pill" id="header-user-pill">User</span>
+					<button type="button" class="btn btn-outline" id="btn-home-logout">Sign Out</button>
+				</div>
+			</div>
+		</div>
+	</header>
+
+	<!-- Hero Banner -->
+	<section class="hero">
+		<div class="container hero-inner">
+			<div class="hero-copy">
+				<span class="hero-eyebrow" id="hero-mode-pill">RETAIL COLLECTION · DIRECT FROM WAREHOUSE</span>
+				<h1>Crafted Apparel, Live Inventory &amp; Effortless Ordering.</h1>
+				<p id="hero-desc">
+					Browse our latest seasonal collections with real-time size &amp; color availability. Switch to
+					<strong>Wholesale Mode</strong> anytime for bulk boutique pricing (min. 5 pcs).
+				</p>
+				<div class="hero-actions">
+					<a href="#catalog-section" class="btn btn-light">Browse Collection</a>
+					<button type="button" class="btn btn-glass" id="btn-hero-wholesale">Switch to Wholesale Pricing</button>
+				</div>
+			</div>
+			<div class="hero-stats" id="hero-stats">
+				<div class="stat-pill">
+					<strong id="stat-styles">—</strong>
+					<span>Active Styles</span>
+				</div>
+				<div class="stat-pill">
+					<strong id="stat-units">—</strong>
+					<span>Ready to Ship</span>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<!-- Catalog Filters & Grid -->
+	<main id="catalog-section" class="container main-section">
+		<div class="catalog-toolbar">
+			<div class="category-pills" id="category-pills"></div>
+			<div class="sort-wrap">
+				<label for="sort-select">Sort:</label>
+				<select id="sort-select">
+					<option value="featured">Featured</option>
+					<option value="price-asc">Price: Low to High</option>
+					<option value="price-desc">Price: High to Low</option>
+					<option value="stock-desc">Highest Stock</option>
+				</select>
+			</div>
+		</div>
+
+		<div id="wholesale-banner" class="wholesale-banner hidden">
+			<div>
+				<strong>Wholesale Pricing Active</strong> — Enjoy trade discounts on every garment. Minimum total order quantity: <strong>5 pieces</strong> (mix &amp; match any sizes/colors).
+			</div>
+		</div>
+
+		<div id="product-grid" class="product-grid">
+			<div class="empty-state">Loading live catalog from LoomTrack warehouse...</div>
+		</div>
+	</main>
+
+	<!-- Footer -->
+	<footer class="shop-footer">
+		<div class="container footer-inner">
+			<div>
+				<strong>LoomTrack Studio</strong> · Powered by LoomTrack Clothing ERP (Spring Boot 4.2 · Java 21)
+			</div>
+			<div class="footer-links">
+				<button type="button" class="link-btn hidden" id="footer-track-btn">Track My Order</button>
+				<button type="button" class="link-btn" id="footer-login-btn">Login / Register</button>
+			</div>
+		</div>
+	</footer>
+
+	<!-- Slide-over Shopping Bag & Checkout Drawer -->
+	<div id="cart-backdrop" class="drawer-backdrop hidden">
+		<aside class="drawer">
+			<div class="drawer-header">
+				<div>
+					<h3>Your Shopping Bag</h3>
+					<span class="drawer-mode-label" id="drawer-mode-label">Retail Order</span>
+				</div>
+				<button type="button" class="icon-close" id="btn-close-cart" aria-label="Close">&times;</button>
+			</div>
+
+			<div class="drawer-body">
+				<div id="cart-items" class="cart-items"></div>
+
+				<div id="cart-summary" class="cart-summary hidden">
+					<div class="sum-row"><span>Subtotal</span><span id="sum-subtotal">৳0</span></div>
+					<div class="sum-row"><span>VAT (5%)</span><span id="sum-vat">৳0</span></div>
+					<div class="sum-row total"><span>Grand Total</span><span id="sum-total">৳0</span></div>
+				</div>
+
+				<form id="checkout-form" class="checkout-form hidden">
+					<h4>Delivery &amp; Client Details</h4>
+					<div class="form-grid">
+						<div class="field">
+							<label for="co-name">Full Name / Shop Name *</label>
+							<input id="co-name" name="customerName" type="text" placeholder="e.g. Nusrat Boutique" required />
+						</div>
+						<div class="field">
+							<label for="co-phone">Phone Number *</label>
+							<input id="co-phone" name="phone" type="text" placeholder="+880 1712-000000" required />
+						</div>
+						<div class="field full">
+							<label for="co-email">Email</label>
+							<input id="co-email" name="email" type="email" placeholder="client@example.com" />
+						</div>
+						<div class="field full">
+							<label for="co-address">Delivery Address *</label>
+							<input id="co-address" name="address" type="text" placeholder="House, Road, Area, City" required />
+						</div>
+						<div class="field full">
+							<label>Choose Payment Option *</label>
+							<div class="pay-mode-grid">
+								<button type="button" class="pay-mode-card active" data-pay-mode="CASH">
+									<strong>💵 Cash on Delivery</strong>
+									<span>Pay cash when delivered</span>
+								</button>
+								<button type="button" class="pay-mode-card" data-pay-mode="ONLINE">
+									<strong>💳 Online Payment</strong>
+									<span>MFS, Bank or Card</span>
+								</button>
+							</div>
+						</div>
+
+						<!-- Dynamic Online Payment Panel -->
+						<div id="online-payment-panel" class="online-payment-panel field full hidden">
+							<div class="online-sub-tabs">
+								<button type="button" class="sub-tab active" data-online-tab="MFS">📱 MFS / Merchant</button>
+								<button type="button" class="sub-tab" data-online-tab="BANK">🏦 Bank Transfer</button>
+								<button type="button" class="sub-tab" data-online-tab="CARD">💳 Card</button>
+							</div>
+
+							<div id="merchant-pay-section" class="merchant-pay-section">
+								<div id="merchant-account-list" class="merchant-account-list"></div>
+								<div id="merchant-account-detail" class="merchant-account-detail hidden"></div>
+								<div class="field" style="margin-top:10px">
+									<label for="co-trxid">Transaction ID (TrxID) *</label>
+									<input id="co-trxid" name="transactionId" type="text" placeholder="e.g. BKS9X84K2L or Bank Ref No" />
+								</div>
+							</div>
+
+							<div id="card-pay-section" class="card-pay-section hidden">
+								<div class="form-grid">
+									<div class="field full">
+										<label for="co-card-name">Cardholder Name *</label>
+										<input id="co-card-name" name="cardHolderName" type="text" placeholder="Name on card" />
+									</div>
+									<div class="field full">
+										<label for="co-card-number">Card Number *</label>
+										<input id="co-card-number" name="cardNumber" type="text" inputmode="numeric" maxlength="23" placeholder="4242 4242 4242 4242" autocomplete="cc-number" />
+									</div>
+									<div class="field">
+										<label for="co-card-expiry">Expiry Date (MM/YY) *</label>
+										<input id="co-card-expiry" name="cardExpiry" type="text" inputmode="numeric" maxlength="5" placeholder="12/28" autocomplete="cc-exp" />
+									</div>
+									<div class="field">
+										<label for="co-card-cvc">CVC *</label>
+										<input id="co-card-cvc" name="cardCvc" type="password" inputmode="numeric" maxlength="4" placeholder="123" autocomplete="cc-csc" />
+									</div>
+								</div>
+								<div class="card-secure-note">🔒 Encrypted checkout — only masked last 4 digits appear on your receipt.</div>
+							</div>
+						</div>
+
+						<div class="field full">
+							<label for="co-notes">Order Notes</label>
+							<input id="co-notes" name="notes" type="text" placeholder="Optional delivery instruction" />
+						</div>
+					</div>
+					<div id="checkout-error" class="alert-error hidden"></div>
+					<button type="submit" class="btn btn-primary btn-block" id="btn-place-order">Place Order &amp; Generate Invoice</button>
+				</form>
+			</div>
+		</aside>
+	</div>
+
+	<!-- Reusable Modal (Login / Register / Forgot Password / Product Detail / Receipt / Track / My Orders) -->
+	<div id="shop-modal-backdrop" class="modal-backdrop hidden">
+		<div class="modal-card" id="shop-modal-card">
+			<div class="modal-header">
+				<h3 id="shop-modal-title">Modal</h3>
+				<button type="button" class="icon-close" id="shop-modal-close">&times;</button>
+			</div>
+			<div id="shop-modal-body" class="modal-body"></div>
+		</div>
+	</div>
+
+	<!-- Fullscreen Image Zoom Lightbox -->
+	<div id="zoom-lightbox" class="lightbox-backdrop hidden" role="dialog" aria-modal="true" aria-label="Full size dress preview">
+		<div class="lightbox-toolbar">
+			<div id="lightbox-caption" class="lightbox-caption"></div>
+			<div class="lightbox-controls">
+				<button type="button" class="lb-btn" id="lb-zoom-out" title="Zoom Out">&minus;</button>
+				<span id="lb-zoom-label" class="lb-zoom-label">100%</span>
+				<button type="button" class="lb-btn" id="lb-zoom-in" title="Zoom In">+</button>
+				<button type="button" class="lb-btn" id="lb-zoom-reset" title="Reset Zoom">Reset</button>
+				<button type="button" class="lb-btn lb-close" id="lb-close" title="Close">&times;</button>
+			</div>
+		</div>
+		<div class="lightbox-stage" id="lightbox-stage">
+			<img id="lightbox-img" class="lightbox-img" alt="Zoomed dress photo" />
+		</div>
+		<div class="lightbox-hint">Click image or use scroll wheel to zoom · Move mouse to inspect details · Press Esc to close</div>
+	</div>
+
+	<div id="shop-toasts" class="toast-stack"></div>
+
+	<script src="/js/shop.js"></script>
+</body>
+</html>

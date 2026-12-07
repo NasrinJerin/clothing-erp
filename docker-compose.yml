@@ -1,0 +1,22 @@
+services:
+  mysql:
+    image: mysql:8.4
+    container_name: clothing-erp-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: clothing_erp
+      MYSQL_USER: erp_user
+      MYSQL_PASSWORD: erp_password
+      MYSQL_ROOT_PASSWORD: root_password
+    ports:
+      - "3306:3306"
+    volumes:
+      - clothing_erp_mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "erp_user", "-perp_password"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  clothing_erp_mysql_data:
